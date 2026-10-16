@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hovora": {
+      "type": "http",
+      "url": "https://hovora.ai/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${HOVORA_API_KEY}"
+      }
+    }
+  }
+}

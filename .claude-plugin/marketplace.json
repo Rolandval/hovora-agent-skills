@@ -1,0 +1,14 @@
+{
+  "name": "hovora",
+  "description": "HOVORA cabinet automation for AI agents: MCP server and skill",
+  "owner": {
+    "name": "HOVORA"
+  },
+  "plugins": [
+    {
+      "name": "hovora",
+      "source": "./claude",
+      "description": "HOVORA cabinet automation"
+    }
+  ]
+}

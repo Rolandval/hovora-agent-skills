@@ -1,0 +1,9 @@
+{
+  "name": "hovora",
+  "version": "0.0.11",
+  "description": "HOVORA cabinet automation (MCP + skill)",
+  "author": {
+    "name": "HOVORA"
+  },
+  "homepage": "https://docs.hovora.ai/api-mcp/agent-skills"
+}

@@ -1,0 +1,4 @@
+# HOVORA MCP server; Grok CLI expands the HOVORA_API_KEY environment variable in header values
+[mcp_servers.hovora]
+url = "https://hovora.ai/api/v1/mcp"
+headers = { "Authorization" = "Bearer ${HOVORA_API_KEY}" }
