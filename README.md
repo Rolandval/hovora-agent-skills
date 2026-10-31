@@ -1,6 +1,6 @@
 # HOVORA agent skills
 
-Ready-made skills and MCP configuration that let your AI agent configure and operate your HOVORA cabinet. Release 0.0.11. MCP server: `https://hovora.ai/api/v1/mcp`.
+Ready-made skills and MCP configuration that let your AI agent configure and operate your HOVORA cabinet. Release 0.0.23. MCP server: `https://hovora.ai/api/v1/mcp`.
 
 | Folder | Client | Instructions |
 |---|---|---|
@@ -27,6 +27,6 @@ Docs: https://docs.hovora.ai/api-mcp/overview
 
 ## Українською
 
-Готові скіли та MCP-конфігурація, щоб ваш AI-агент налаштовував кабінет HOVORA і працював у ньому. Реліз 0.0.11. MCP-сервер: `https://hovora.ai/api/v1/mcp`.
+Готові скіли та MCP-конфігурація, щоб ваш AI-агент налаштовував кабінет HOVORA і працював у ньому. Реліз 0.0.23. MCP-сервер: `https://hovora.ai/api/v1/mcp`.
 
 У всіх наборах використовується змінна оточення `HOVORA_API_KEY` — ключ у цих файлах не зберігається. Створіть ключ у кабінеті (Налаштування → AI-автоматизація (API / MCP)). Інструкції — у `<клієнт>/INSTALL.md`; встановлення однією командою — вище.

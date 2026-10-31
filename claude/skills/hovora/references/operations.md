@@ -1,6 +1,6 @@
 # HOVORA operations reference
 
-Generated from the operation catalog (release 0.0.11, 254 operations). REST base URL: `https://hovora.ai`. Over MCP call `hovora_execute` with the operation `id`; over REST send `METHOD path` with `Authorization: Bearer $HOVORA_API_KEY`.
+Generated from the operation catalog (release 0.0.23, 263 operations). REST base URL: `https://hovora.ai`. Over MCP call `hovora_execute` with the operation `id`; over REST send `METHOD path` with `Authorization: Bearer $HOVORA_API_KEY`.
 
 Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / UA). Risk grows read → write → destructive → spend; `spend` operations also need `billing:spend`. Minimum key role by default: read → viewer, write → manager, destructive and spend → owner; operations that differ show `role ≥ …`.
 
@@ -67,6 +67,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `kb_notes_list` · GET `/api/v1/kb/notes` · `knowledge:read` · read · List knowledge base notes / Список нотаток бази знань
 - `kb_notes_update` · PATCH `/api/v1/kb/notes/:id` · `knowledge:write` · write · Update a knowledge base note / Оновити нотатку бази знань
 - `kb_products_import` · POST `/api/v1/kb/import` · `knowledge:write` · destructive · Import a price list (xlsx/csv) into the knowledge base; replaces all products by default / Імпортувати прайс (xlsx/csv) у базу знань; за замовчуванням замінює всі товари
+- `kb_products_list` · GET `/api/v1/kb/products` · `knowledge:read` · read · List knowledge base price-list positions (paginated) / Список позицій прайсу бази знань (з пагінацією)
 - `kb_products_search` · GET `/api/v1/kb/products/search` · `knowledge:read` · read · Search products in the knowledge base price list / Пошук товарів у прайсі бази знань
 - `kb_status_get` · GET `/api/v1/kb/status` · `knowledge:read` · read · Knowledge base status: product count and readiness / Стан бази знань: кількість товарів і готовність
 - `knowledge_bases_create` · POST `/api/v1/knowledge-bases` · `knowledge:write` · write · Create a knowledge base / Створити базу знань (role ≥ owner)
@@ -142,6 +143,11 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `channels_messaging_create` · POST `/api/v1/messaging-channels` · `channels:write` · write · Create a messaging channel (draft) / Створити канал месенджера (чернетка) (role ≥ owner)
 - `channels_messaging_delete` · DELETE `/api/v1/messaging-channels/:id` · `channels:write` · destructive · Delete a messaging channel / Видалити канал месенджера
 - `channels_messaging_update` · PATCH `/api/v1/messaging-channels/:id` · `channels:write` · write · Update a messaging channel: agent, status, settings / Оновити канал месенджера: агент, статус, налаштування (role ≥ owner)
+- `channels_postcomm_agent_get` · GET `/api/v1/agents/:id/post-communication` · `channels:read` · read · Agent post-communication settings: automatic message and content / Налаштування пост-комунікації агента: автоповідомлення та склад (role ≥ manager)
+- `channels_postcomm_agent_save` · PUT `/api/v1/agents/:id/post-communication` · `channels:write` · write · Configure agent post-communication: automatic message and content / Налаштувати пост-комунікацію агента: автоповідомлення та склад (role ≥ owner)
+- `channels_postcomm_log_list` · GET `/api/v1/org/post-communication/log` · `channels:read` · read · Post-communication sending journal (newest first) / Журнал надсилань пост-комунікації (новіші першими) (role ≥ manager)
+- `channels_postcomm_settings_get` · GET `/api/v1/org/post-communication` · `channels:read` · read · Post-communication: business card, channel order, limit and Telegram/SMS status / Пост-комунікація: візитка, порядок каналів, ліміт і стан Telegram/SMS (role ≥ manager)
+- `channels_postcomm_settings_save` · PUT `/api/v1/org/post-communication` · `channels:write` · write · Save the post-communication card, channel order and daily limit / Зберегти візитку, порядок каналів і денний ліміт пост-комунікації (role ≥ owner)
 - `channels_telegram_setup_connect` · POST `/api/v1/org/telegram/setup/connect` · `channels:write` · destructive · Connect a Telegram bot with a BotFather token (quick setup) / Підключити Telegram-бота за токеном BotFather (швидке налаштування)
 - `channels_telegram_setup_get` · GET `/api/v1/org/telegram/setup` · `channels:read` · read · Telegram bot quick-setup state / Стан швидкого налаштування Telegram-бота (role ≥ owner)
 - `channels_telegram_setup_test` · POST `/api/v1/org/telegram/setup/test` · `channels:write` · write · Send a test message from the connected Telegram bot / Надіслати тестове повідомлення від підключеного Telegram-бота (role ≥ owner)
@@ -191,6 +197,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `telephony_numbers_list` · GET `/api/v1/org/phone-numbers` · `telephony:read` · read · List the organization's phone numbers and their agents / Список телефонних номерів організації та їх агентів (role ≥ owner)
 - `telephony_numbers_update` · PATCH `/api/v1/org/phone-numbers/:id` · `telephony:write` · write · Change a phone number's agent or status / Змінити агента або статус телефонного номера (role ≥ owner)
 - `telephony_providers_list` · GET `/api/v1/org/telephony/providers` · `telephony:read` · read · Catalog of supported telephony providers / Каталог підтримуваних телефонних провайдерів (role ≥ owner)
+- `telephony_provisioning_status_get` · GET `/api/v1/org/telephony/provisioning/status` · `telephony:read` · read · Line auto-provisioning state without secrets: settings, per-line steps, UniTalk groups, last route request / Стан автоналаштування ліній без секретів: налаштування, кроки read_groups/read_users/… по кожній лінії, групи UniTalk, останній запит маршруту (role ≥ owner)
 - `telephony_provisioning_update` · PUT `/api/v1/org/telephony/provisioning` · `telephony:write` · write · Line routing auto-provisioning settings / Налаштування автоналаштування маршрутизації ліній (role ≥ owner)
 - `telephony_sip_delete` · DELETE `/api/v1/org/sip` · `telephony:write` · destructive · Disconnect your own SIP trunk / Відключити власний SIP-транк
 - `telephony_sip_set` · PUT `/api/v1/org/sip` · `telephony:write` + `outbound:write` · destructive · Connect or update your own SIP trunk / Підключити або оновити власний SIP-транк
@@ -271,9 +278,11 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `billing_entity_get` · GET `/api/v1/org/billing-entity` · `billing:read` · read · The platform legal entity that invoices this organization / Юридична особа платформи, що виставляє рахунки цій організації
 - `billing_entity_set` · PUT `/api/v1/org/billing-entity` · `billing:write` · write · Choose whether FOP3 or TOV invoices the organization / Обрати, ФОП 3 гр. чи ТОВ виставляє рахунки організації (role ≥ owner)
 - `billing_fx_get` · GET `/api/v1/billing/fx` · `billing:read` · read · Current USD/UAH rate (NBU) used for invoices / Поточний курс USD/UAH (НБУ), що використовується для рахунків (role ≥ manager)
+- `billing_intent_get` · GET `/api/v1/billing/intents/:intentId` · `billing:read` · read · State of a payment intent (Stripe/WayForPay) by intentId / Стан наміру оплати (Stripe/WayForPay) за intentId (role ≥ manager)
 - `billing_plan_get` · GET `/api/v1/org/plan` · `billing:read` · read · The organization's selected plan and when it was selected / Обраний план організації та дата вибору
 - `billing_plan_set` · PUT `/api/v1/org/plan` · `billing:write` + `billing:spend` · spend · Change the organization's selected commercial plan / Змінити обраний комерційний план організації
 - `billing_plans_list` · GET `/api/v1/plans` · `billing:read` · read · Commercial plan catalog: price, setup fee, features / Каталог комерційних планів: ціна, налаштування, можливості
+- `billing_stripe_availability_get` · GET `/api/v1/billing/stripe/availability` · `billing:read` · read · Whether Stripe payments are available to the organization: key, mode and flag / Чи доступна організації оплата через Stripe: ключ, режим і прапорець (role ≥ manager)
 - `billing_tariffs_list` · GET `/api/v1/tariffs` · `billing:read` · read · Active tariff catalog: plans and minute packs with prices in kopiyky / Активний каталог тарифів: плани та пакети хвилин із цінами в копійках
 - `billing_usage_get` · GET `/api/v1/usage` · `billing:read` · read · Usage: minutes, cost, remaining balance, package ratio and low-balance alert / Використання: хвилини, вартість, залишок, відсоток пакета та попередження про низький баланс (role ≥ manager)
 - `billing_wallet_ledger_list` · GET `/api/v1/billing/wallet-ledger` · `billing:read` · read · Wallet movement journal (top-ups, charges) with pagination / Журнал рухів гаманця (поповнення, списання) із пагінацією (role ≥ manager)
