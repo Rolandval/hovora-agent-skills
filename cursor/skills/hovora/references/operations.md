@@ -1,6 +1,6 @@
 # HOVORA operations reference
 
-Generated from the operation catalog (release 0.0.23, 263 operations). REST base URL: `https://hovora.ai`. Over MCP call `hovora_execute` with the operation `id`; over REST send `METHOD path` with `Authorization: Bearer $HOVORA_API_KEY`.
+Generated from the operation catalog (release 0.0.31, 299 operations). REST base URL: `https://hovora.ai`. Over MCP call `hovora_execute` with the operation `id`; over REST send `METHOD path` with `Authorization: Bearer $HOVORA_API_KEY`.
 
 Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / UA). Risk grows read → write → destructive → spend; `spend` operations also need `billing:spend`. Minimum key role by default: read → viewer, write → manager, destructive and spend → owner; operations that differ show `role ≥ …`.
 
@@ -31,7 +31,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `agents_prompt_preview` · POST `/api/v1/org/agents/prompt-preview` · `agents:read` · read · Preview the generated prompt for a role and niche / Попередній перегляд згенерованого промпта для ролі та ніші (role ≥ owner)
 - `agents_prompt_update` · PUT `/api/v1/org/agent-prompt` · `agents:write` · destructive · Replace an agent's system prompt (new live version) / Замінити системний промпт агента (нова live-версія)
 - `agents_speech_get` · GET `/api/v1/org/speech` · `agents:read` · read · Agent speech settings: voice, language, speed, pronunciation / Налаштування мовлення агента: голос, мова, швидкість, вимова
-- `agents_speech_update` · PUT `/api/v1/org/speech` · `agents:write` · write · Change the agent speech settings / Змінити налаштування мовлення агента
+- `agents_speech_update` · PUT `/api/v1/org/speech` · `agents:write` · write · Change the agent speech settings / Змінити налаштування мовлення агента (role ≥ owner)
 - `agents_team_create` · POST `/api/v1/org/agents/team` · `agents:write` · write · Create a team of agents by role with ready-made prompts / Створити команду агентів за ролями з готовими промптами (role ≥ owner)
 - `agents_tool_catalog_list` · GET `/api/v1/billing/agent-tools` · `agents:read` · read · Agent tool catalog with pricing / Каталог інструментів агента з вартістю
 - `agents_tool_settings_get` · GET `/api/v1/org/agent-tool-settings` · `agents:read` · read · Agent tool texts and culture lines / Тексти інструментів агента та культурні репліки
@@ -53,6 +53,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 
 ## knowledge — Knowledge base / База знань
 
+- `kb_faq_bulk_create` · POST `/api/v1/kb/faq/bulk` · `knowledge:write` · write · Create several FAQ entries in one request / Додати кілька записів FAQ за один запит
 - `kb_faq_create` · POST `/api/v1/kb/faq` · `knowledge:write` · write · Create a FAQ entry / Додати запис FAQ
 - `kb_faq_delete` · DELETE `/api/v1/kb/faq/:id` · `knowledge:write` · destructive · Delete a FAQ entry / Видалити запис FAQ
 - `kb_faq_list` · GET `/api/v1/kb/faq` · `knowledge:read` · read · List knowledge base FAQ entries / Список FAQ (питання-відповідь) бази знань
@@ -91,6 +92,11 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 
 ## leads — Leads / Ліди та заявки
 
+- `calendar_booking_cancel` · POST `/api/v1/calendar/bookings/:id/cancel` · `leads:write` · destructive · Cancel a booking / Скасувати запис
+- `calendar_booking_create` · POST `/api/v1/calendar/bookings` · `leads:write` · write · Book a client into the calendar / Записати клієнта в календар (role ≥ owner)
+- `calendar_booking_get` · GET `/api/v1/calendar/bookings/:id` · `leads:read` · read · One client booking with its change history / Один запис клієнта з історією змін (role ≥ manager)
+- `calendar_booking_reschedule` · POST `/api/v1/calendar/bookings/:id/reschedule` · `leads:write` · write · Move a booking to another time / Перенести запис на інший час (role ≥ owner)
+- `calendar_bookings_list` · GET `/api/v1/calendar/bookings` · `leads:read` · read · Client bookings (upcoming, past or cancelled) / Записи клієнтів (майбутні, минулі або скасовані) (role ≥ manager)
 - `leads_analysis_policy_get` · GET `/api/v1/analysis-policy` · `leads:read` · read · Current conversation AI analysis policy (charge mode, caps) / Поточна політика AI-аналізу розмов (режим оплати, ліміти) (role ≥ owner; flag all_leads_v1)
 - `leads_analysis_policy_init` · POST `/api/v1/analysis-policy/initialization` · `leads:write` · write · Initialize the AI analysis policy (select the rate card) / Ініціалізувати політику AI-аналізу (вибір тарифної картки) (role ≥ owner; flag all_leads_v1)
 - `leads_analysis_policy_update` · PUT `/api/v1/analysis-policy` · `leads:write` + `billing:spend` · spend · Change the AI analysis policy: auto analysis, spend caps, charge mode / Змінити політику AI-аналізу: автоаналіз, ліміти витрат, режим оплати (flag all_leads_v1)
@@ -157,7 +163,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `widget_agent_key_ensure` · POST `/api/v1/org/voice-agents/:id/widget-key` · `widget:write` · write · Ensure a specific voice agent has a widget key / Забезпечити ключ віджета конкретного голосового агента
 - `widget_avatar_delete` · DELETE `/api/v1/org/widget-avatar/:slot` · `widget:write` · destructive · Delete a widget avatar slot / Видалити слот аватара віджета
 - `widget_avatar_get` · GET `/api/v1/org/widget-avatar` · `widget:read` · read · Widget avatar state: which slots are uploaded / Стан аватара віджета: які слоти завантажено
-- `widget_avatar_upload` · POST `/api/v1/org/widget-avatar/:slot` · `widget:write` · write · Upload a widget avatar video/poster slot (base64) / Завантажити відео-/постер-слот аватара віджета (base64)
+- `widget_avatar_upload` · POST `/api/v1/org/widget-avatar/:slot` · `widget:write` · write · Upload a widget avatar video/poster slot (base64) / Завантажити відео-/постер-слот аватара віджета (base64) (role ≥ owner)
 - `widget_config_get` · GET `/api/v1/org/widget-config` · `widget:read` · read · Website widget appearance config (v1) / Налаштування вигляду віджета сайту (v1)
 - `widget_config_update` · PUT `/api/v1/org/widget-config` · `widget:write` · write · Save the website widget appearance config (v1) / Зберегти налаштування вигляду віджета сайту (v1) (role ≥ owner)
 - `widget_install_check` · POST `/api/v1/org/widget/install/check` · `widget:write` + `outbound:write` · write · Check whether the widget is installed on the site (the server fetches the page) / Перевірити, чи віджет встановлено на сайті (сервер завантажує сторінку) (role ≥ owner)
@@ -178,6 +184,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 
 ## telephony — Telephony and numbers / Телефонія та номери
 
+- `telephony_capabilities_get` · GET `/api/v1/org/telephony/capabilities` · `telephony:read` · read · Which telephony features the organization can use (today: whether UniTalk is available) / Які функції телефонії доступні організації (зараз: чи є UniTalk) (role ≥ owner)
 - `telephony_connect` · POST `/api/v1/org/telephony/connect` · `telephony:write` · destructive · Connect a telephony provider with an API key / Підключити телефонного провайдера ключем API
 - `telephony_dashboard_get` · GET `/api/v1/telephony/dashboard` · `telephony:read` · read · Telephony balance, tariff and billed call history / Баланс телефонії, тариф і історія тарифікованих дзвінків (role ≥ manager)
 - `telephony_did_catalog` · GET `/api/v1/org/did/catalog` · `telephony:read` · read · Catalog of DID numbers available to buy / Каталог номерів DID для купівлі (flag did_shop)
@@ -186,13 +193,23 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `telephony_did_order_cancel` · POST `/api/v1/org/did/orders/:id/cancel` · `telephony:write` · destructive · Cancel a DID number order / Скасувати замовлення номера DID (flag did_shop)
 - `telephony_did_order_create` · POST `/api/v1/org/did/orders` · `telephony:write` + `billing:spend` · spend · Place and pay for a DID number order from the wallet / Оформити та оплатити замовлення номера DID з гаманця (flag did_shop)
 - `telephony_did_order_get` · GET `/api/v1/org/did/orders/:id` · `telephony:read` · read · A DID number order by id / Замовлення номера DID за id (flag did_shop)
-- `telephony_did_orders_list` · GET `/api/v1/org/did/orders` · `telephony:read` · read · List DID number orders / Список замовлень номерів DID (flag did_shop)
+- `telephony_did_orders_list` · GET `/api/v1/org/did/orders` · `telephony:read` · read · List DID number orders / Список замовлень номерів DID
 - `telephony_did_reserve` · POST `/api/v1/org/did/reservations` · `telephony:write` + `billing:spend` · spend · Reserve a DID number and get a price quote / Зарезервувати номер DID і отримати цінову пропозицію (flag did_shop)
 - `telephony_did_test_call` · POST `/api/v1/org/did/orders/:id/test-call` · `telephony:write` + `billing:spend` · spend · Test call to verify a purchased DID number / Тестовий дзвінок для перевірки придбаного номера DID (flag did_shop)
 - `telephony_line_assign` · POST `/api/v1/org/telephony/lines/:id/assign` · `telephony:write` · write · Assign a line to a voice agent (or unassign it) / Призначити лінію голосовому агенту (або зняти призначення) (role ≥ owner)
+- `telephony_line_manual_create` · POST `/api/v1/org/telephony/lines/manual` · `telephony:write` + `outbound:write` · write · Add a line of another provider or your own PBX from its SIP data only / Додати лінію іншого провайдера або власної АТС лише за SIP-даними (role ≥ owner)
+- `telephony_line_manual_delete` · DELETE `/api/v1/org/telephony/lines/:id` · `telephony:write` · destructive · Delete a line that was added by hand (with its SIP password) / Видалити лінію, додану вручну (разом з її SIP-паролем)
 - `telephony_line_provision` · POST `/api/v1/org/telephony/lines/:id/provision` · `telephony:write` · write · Apply or restore the line auto-provisioning at the provider / Застосувати або відкотити автоналаштування лінії у провайдера (role ≥ owner; flag line_provisioning)
+- `telephony_line_sip_connect` · PUT `/api/v1/org/telephony/lines/:id/sip` · `telephony:write` + `outbound:write` · write · Connect a line to its agent through a SIP registration (the line's server, login and password) / Підключити лінію до агента через SIP-реєстрацію (сервер, логін, пароль лінії) (role ≥ owner)
+- `telephony_line_sip_disconnect` · DELETE `/api/v1/org/telephony/lines/:id/sip` · `telephony:write` · destructive · Disconnect the line's SIP registration (the password is deleted) / Відключити SIP-реєстрацію лінії (пароль видаляється)
+- `telephony_line_sip_get` · GET `/api/v1/org/telephony/lines/:id/sip` · `telephony:read` · read · The line's SIP account (without the password) and a prefill for the Connect fields / SIP-обліковий запис лінії (без пароля) і підказка для полів «Підключити» (role ≥ owner)
 - `telephony_lines_list` · GET `/api/v1/org/telephony/lines` · `telephony:read` · read · Lines of the connected provider and their agent assignments / Лінії підключеного провайдера та їх призначення агентам (role ≥ owner)
 - `telephony_lines_refresh` · POST `/api/v1/org/telephony/lines/refresh` · `telephony:write` · write · Refresh the line list from the provider's cabinet / Оновити список ліній із кабінету провайдера (role ≥ owner)
+- `telephony_mobile_connection_assign_number` · POST `/api/v1/org/telephony/mobile-connections/:id/assign-number` · `telephony:write` · write · Retry assigning a HOVORA number to the connection / Ще раз спробувати видати номер HOVORA для підключення (role ≥ owner; flag mobile_connect_v1)
+- `telephony_mobile_connection_create` · POST `/api/v1/org/telephony/mobile-connections` · `telephony:write` · write · Connect a mobile number to an agent with an answer mode and working hours / Підключити мобільний номер до агента: режим відповіді, робочі години (role ≥ owner; flag mobile_connect_v1)
+- `telephony_mobile_connection_delete` · DELETE `/api/v1/org/telephony/mobile-connections/:id` · `telephony:write` · destructive · Disconnect the mobile number (the HOVORA number will stop answering) / Від'єднати мобільний номер (номер HOVORA перестане відповідати) (flag mobile_connect_v1)
+- `telephony_mobile_connection_update` · PATCH `/api/v1/org/telephony/mobile-connections/:id` · `telephony:write` · write · Change the mode, hours or agent, or pause a connection / Змінити режим, години, агента або призупинити підключення (role ≥ owner; flag mobile_connect_v1)
+- `telephony_mobile_connections_list` · GET `/api/v1/org/telephony/mobile-connections` · `telephony:read` · read · Mobile number connections to an agent (call forwarding) / Підключення мобільних номерів до агента (переадресація) (role ≥ owner; flag mobile_connect_v1)
 - `telephony_numbers_delete` · DELETE `/api/v1/org/phone-numbers/:id` · `telephony:write` · destructive · Remove a phone number from the cabinet / Видалити телефонний номер із кабінету
 - `telephony_numbers_list` · GET `/api/v1/org/phone-numbers` · `telephony:read` · read · List the organization's phone numbers and their agents / Список телефонних номерів організації та їх агентів (role ≥ owner)
 - `telephony_numbers_update` · PATCH `/api/v1/org/phone-numbers/:id` · `telephony:write` · write · Change a phone number's agent or status / Змінити агента або статус телефонного номера (role ≥ owner)
@@ -217,22 +234,39 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 
 ## integrations — Other integrations / Інші інтеграції
 
+- `calendar_availability` · GET `/api/v1/calendar/availability` · `integrations:read` · read · Free booking slots / Вільні слоти для запису (role ≥ manager)
+- `calendar_calendars_list` · GET `/api/v1/calendar/calendars` · `integrations:read` · read · Calendars of a connected provider (to pick a staff member's calendar) / Календарі підключеного провайдера (для вибору календаря майстра) (role ≥ manager)
+- `calendar_settings_get` · GET `/api/v1/calendar/settings` · `integrations:read` · read · Calendar booking settings and the state of all four calendar providers / Налаштування запису в календар і стан усіх чотирьох календарів (role ≥ manager)
+- `calendar_settings_update` · PUT `/api/v1/calendar/settings` · `integrations:write` · write · Save the calendar booking settings / Зберегти налаштування запису в календар (role ≥ owner)
+- `integrations_apple_calendar_calendars_list` · GET `/api/v1/integrations/apple-calendar/calendars` · `integrations:read` · read · iCloud calendars of the connected Apple ID / Календарі iCloud підключеного Apple ID (role ≥ manager)
 - `integrations_apple_calendar_connect` · POST `/api/v1/integrations/apple-calendar/connect` · `integrations:write` · destructive · Connect Apple Calendar (Apple ID + app-specific password) / Підключити Apple Calendar (Apple ID + пароль застосунку)
 - `integrations_apple_calendar_disconnect` · POST `/api/v1/integrations/apple-calendar/disconnect` · `integrations:write` · destructive · Disconnect Apple Calendar and wipe the stored password / Відключити Apple Calendar і стерти збережений пароль
-- `integrations_apple_calendar_event_create` · POST `/api/v1/integrations/apple-calendar/events` · `integrations:write` · write · Create an event in Apple Calendar (not implemented yet) / Створити подію в Apple Calendar (поки не реалізовано)
+- `integrations_apple_calendar_event_create` · POST `/api/v1/integrations/apple-calendar/events` · `integrations:write` · write · Create an event in Apple Calendar / Створити подію в Apple Calendar (role ≥ owner)
+- `integrations_apple_calendar_events_list` · GET `/api/v1/integrations/apple-calendar/events` · `integrations:read` · read · Upcoming events of the selected iCloud calendar / Найближчі події обраного календаря iCloud (role ≥ manager)
+- `integrations_apple_calendar_select_calendar` · PATCH `/api/v1/integrations/apple-calendar` · `integrations:write` · write · Choose the iCloud calendar used for agent bookings / Обрати календар iCloud для записів агента (role ≥ owner)
 - `integrations_apple_calendar_status` · GET `/api/v1/integrations/apple-calendar` · `integrations:read` · read · Apple Calendar (iCloud CalDAV) connection status / Статус підключення Apple Calendar (iCloud CalDAV) (role ≥ manager)
 - `integrations_apple_calendar_test` · POST `/api/v1/integrations/apple-calendar/test` · `integrations:read` · read · Re-probe the stored Apple Calendar credentials / Повторно перевірити збережені дані Apple Calendar (role ≥ owner)
+- `integrations_caldav_calendars_list` · GET `/api/v1/integrations/caldav/calendars` · `integrations:read` · read · Calendars of the CalDAV account / Календарі CalDAV-акаунта (role ≥ manager)
+- `integrations_caldav_connect` · POST `/api/v1/integrations/caldav/connect` · `integrations:write` + `outbound:write` · destructive · Connect a CalDAV calendar (server URL, username, password) / Підключити CalDAV-календар (адреса сервера, логін, пароль)
+- `integrations_caldav_disconnect` · POST `/api/v1/integrations/caldav/disconnect` · `integrations:write` · destructive · Disconnect CalDAV and wipe the stored password / Відключити CalDAV і стерти збережений пароль
+- `integrations_caldav_select_calendar` · PATCH `/api/v1/integrations/caldav` · `integrations:write` · write · Choose the CalDAV calendar used for agent bookings / Обрати календар CalDAV для записів агента (role ≥ owner)
+- `integrations_caldav_status` · GET `/api/v1/integrations/caldav` · `integrations:read` · read · CalDAV connection status (Nextcloud, Fastmail, Yandex...) / Статус підключення CalDAV (Nextcloud, Fastmail, Yandex…) (role ≥ manager)
 - `integrations_gateway_delete` · DELETE `/api/v1/org/gateways/:provider` · `integrations:write` · destructive · Delete a notification gateway together with its token / Видалити канал сповіщень разом із токеном
 - `integrations_gateway_save` · PUT `/api/v1/org/gateways/:provider` · `integrations:write` + `outbound:write` · destructive · Configure a notification gateway (token, address, SMTP) / Налаштувати канал сповіщень (токен, адреса, SMTP)
 - `integrations_gateway_test` · POST `/api/v1/org/gateways/:provider/test` · `integrations:write` · write · Send a test notification through a gateway / Надіслати тестове сповіщення через канал (role ≥ owner)
 - `integrations_gateways_list` · GET `/api/v1/org/gateways` · `integrations:read` · read · Notification gateways (Telegram, Viber, WhatsApp, SMS, email) and SIP without secrets / Канали сповіщень організації (Telegram, Viber, WhatsApp, SMS, email) та SIP без секретів (role ≥ manager)
 - `integrations_google_calendar_calendars_list` · GET `/api/v1/integrations/google-calendar/calendars` · `integrations:read` · read · Writable calendars of the connected Google account / Календарі підключеного акаунта Google, доступні для запису (role ≥ manager)
 - `integrations_google_calendar_disconnect` · POST `/api/v1/integrations/google-calendar/disconnect` · `integrations:write` · destructive · Disconnect Google Calendar and wipe the tokens / Відключити Google Calendar і стерти токени
-- `integrations_google_calendar_event_create` · POST `/api/v1/integrations/google-calendar/events` · `integrations:write` · write · Create an event in Google Calendar / Створити подію в Google Calendar
+- `integrations_google_calendar_event_create` · POST `/api/v1/integrations/google-calendar/events` · `integrations:write` · write · Create an event in Google Calendar / Створити подію в Google Calendar (role ≥ owner)
 - `integrations_google_calendar_events_list` · GET `/api/v1/integrations/google-calendar/events` · `integrations:read` · read · Upcoming events of the selected Google calendar / Найближчі події обраного календаря Google (role ≥ manager)
 - `integrations_google_calendar_oauth_start` · POST `/api/v1/integrations/google-calendar/oauth/start` · `integrations:write` · write · Get the Google OAuth link to connect a calendar (a human opens it) / Отримати посилання Google OAuth для підключення календаря (відкриває людина) (role ≥ owner)
-- `integrations_google_calendar_select_calendar` · PATCH `/api/v1/integrations/google-calendar` · `integrations:write` · write · Choose the Google calendar used for agent bookings / Обрати календар Google для бронювань агента
+- `integrations_google_calendar_select_calendar` · PATCH `/api/v1/integrations/google-calendar` · `integrations:write` · write · Choose the Google calendar used for agent bookings / Обрати календар Google для бронювань агента (role ≥ owner)
 - `integrations_google_calendar_status` · GET `/api/v1/integrations/google-calendar` · `integrations:read` · read · Google Calendar connection status and the selected calendar / Статус підключення Google Calendar і обраний календар (role ≥ manager)
+- `integrations_microsoft_calendar_calendars_list` · GET `/api/v1/integrations/microsoft-calendar/calendars` · `integrations:read` · read · Calendars of the connected Microsoft account / Календарі підключеного акаунта Microsoft (role ≥ manager)
+- `integrations_microsoft_calendar_disconnect` · POST `/api/v1/integrations/microsoft-calendar/disconnect` · `integrations:write` · destructive · Disconnect Outlook / Microsoft 365 and wipe the tokens / Відключити Outlook / Microsoft 365 і стерти токени
+- `integrations_microsoft_calendar_oauth_start` · POST `/api/v1/integrations/microsoft-calendar/oauth/start` · `integrations:write` · write · Get the Microsoft OAuth link to connect a calendar (a human opens it) / Отримати посилання Microsoft OAuth для підключення календаря (відкриває людина) (role ≥ owner)
+- `integrations_microsoft_calendar_select_calendar` · PATCH `/api/v1/integrations/microsoft-calendar` · `integrations:write` · write · Choose the Microsoft calendar used for agent bookings / Обрати календар Microsoft для записів агента (role ≥ owner)
+- `integrations_microsoft_calendar_status` · GET `/api/v1/integrations/microsoft-calendar` · `integrations:read` · read · Outlook / Microsoft 365 connection status and the selected calendar / Статус підключення Outlook / Microsoft 365 і обраний календар (role ≥ manager)
 - `integrations_provider_delete` · DELETE `/api/v1/org/providers/:id` · `integrations:write` · destructive · Disconnect a provider and delete its credentials / Відключити провайдера і видалити його облікові дані
 - `integrations_provider_save` · PUT `/api/v1/org/providers/:id` · `integrations:write` + `outbound:write` · destructive · Connect or update a provider (stores credentials) / Підключити або оновити провайдера (збереження облікових даних)
 - `integrations_provider_test` · POST `/api/v1/org/providers/:id/test` · `integrations:write` · write · Verify the provider connection with the stored keys / Перевірити підключення провайдера збереженими ключами (role ≥ owner)
@@ -254,7 +288,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `org_journey_survey_submit` · POST `/api/v1/org/journey-survey` · `org:write` · write · Submit the answer to the setup-ease survey / Надіслати відповідь на опитування про зручність налаштування (role ≥ owner)
 - `org_me_get` · GET `/api/v1/me` · `org:read` · read · Profile of the user the key acts as, plus a short organization snapshot / Профіль користувача, від імені якого працює ключ, і короткий знімок організації
 - `org_notify_prefs_get` · GET `/api/v1/org/notify-prefs` · `org:read` · read · Notification matrix: category → channels, and which channels are connected / Матриця сповіщень: категорія → канали, та які канали підключені
-- `org_notify_prefs_update` · PUT `/api/v1/org/notify-prefs` · `org:write` · write · Set which notifications the organization receives and over which channels / Задати, які сповіщення і якими каналами отримує організація
+- `org_notify_prefs_update` · PUT `/api/v1/org/notify-prefs` · `org:write` · write · Set which notifications the organization receives and over which channels / Задати, які сповіщення і якими каналами отримує організація (role ≥ owner)
 - `org_onboarding_agent_config_get` · GET `/api/v1/onboarding/agent-config` · `org:read` · read · The ready widget agent config and embed snippet / Готовий конфіг агента віджета та код вбудовування
 - `org_onboarding_complete` · POST `/api/v1/onboarding/complete` · `org:write` · destructive · Finish onboarding: make the agent live, issue the widget key and trial minutes / Завершити онбординг: зробити агента live, видати widget key і пробні хвилини
 - `org_onboarding_delegations_list` · GET `/api/v1/org/onboarding/delegations` · `org:read` · read · Onboarding step delegation links: step, role, e-mail, expiry, used / Посилання-делегації кроків онбордингу: крок, роль, email, строк, використано (role ≥ owner)
@@ -271,6 +305,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 
 ## billing — Plans and billing / Тарифи та оплата
 
+- `billing_activation_prices_get` · GET `/api/v1/billing/activation-prices` · `billing:read` · read · One-time activation prices for telephony, widget and messaging in UAH at the NBU rate: each on its own (items) and as plan-like bundles (bundles) / Ціни разової активації телефонії, віджета й переписки в грн за курсом НБУ: окремо (items) і пакетом, як у тарифах (bundles)
 - `billing_b2b_invoice_create` · POST `/api/v1/billing/b2b-invoices` · `billing:write` · write · Issue a B2B IBAN invoice (JSON + PDF as base64) / Виставити B2B-рахунок на оплату за IBAN (JSON + PDF у base64) (role ≥ owner)
 - `billing_checkout_link_create` · POST `/api/v1/checkout-links` · `billing:write` · write · Create a payment link for a plan, a minute pack or a wallet top-up / Створити посилання на оплату тарифу, пакета хвилин або поповнення гаманця (role ≥ owner)
 - `billing_entities_list` · GET `/api/v1/billing/entities` · `billing:read` · read · Platform legal entities (FOP3, TOV): requisites, VAT / Юридичні особи платформи (ФОП 3 гр., ТОВ): реквізити, ПДВ
@@ -279,6 +314,7 @@ Line format: `id` · METHOD `path` · required scopes · risk · summary (EN / U
 - `billing_entity_set` · PUT `/api/v1/org/billing-entity` · `billing:write` · write · Choose whether FOP3 or TOV invoices the organization / Обрати, ФОП 3 гр. чи ТОВ виставляє рахунки організації (role ≥ owner)
 - `billing_fx_get` · GET `/api/v1/billing/fx` · `billing:read` · read · Current USD/UAH rate (NBU) used for invoices / Поточний курс USD/UAH (НБУ), що використовується для рахунків (role ≥ manager)
 - `billing_intent_get` · GET `/api/v1/billing/intents/:intentId` · `billing:read` · read · State of a payment intent (Stripe/WayForPay) by intentId / Стан наміру оплати (Stripe/WayForPay) за intentId (role ≥ manager)
+- `billing_payments_list` · GET `/api/v1/billing/payments` · `billing:read` · read · The organization's payments (WayForPay, Stripe): amount, purpose, activations, status / Оплати організації (WayForPay, Stripe): сума, призначення, активації, стан (role ≥ manager)
 - `billing_plan_get` · GET `/api/v1/org/plan` · `billing:read` · read · The organization's selected plan and when it was selected / Обраний план організації та дата вибору
 - `billing_plan_set` · PUT `/api/v1/org/plan` · `billing:write` + `billing:spend` · spend · Change the organization's selected commercial plan / Змінити обраний комерційний план організації
 - `billing_plans_list` · GET `/api/v1/plans` · `billing:read` · read · Commercial plan catalog: price, setup fee, features / Каталог комерційних планів: ціна, налаштування, можливості
